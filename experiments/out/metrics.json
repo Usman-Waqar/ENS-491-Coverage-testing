@@ -1,0 +1,907 @@
+{
+ "totals": {
+  "executable_lines_any_build": 139,
+  "branch_outcomes_any_build": 124,
+  "functions": 10,
+  "required_pairs": 1209,
+  "required_triples": 17681
+ },
+ "sets": {
+  "default": {
+   "configurations": 1,
+   "builds": 1,
+   "seconds": 2,
+   "default_build_lines": 110,
+   "E": {
+    "coverage": {
+     "statement": [
+      103,
+      139,
+      74.1
+     ],
+     "branch": [
+      70,
+      124,
+      56.45
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     203,
+     1209,
+     16.79
+    ],
+    "tested_triples": [
+     1208,
+     17681,
+     6.83
+    ],
+    "test_executions": 21,
+    "executions_by_suite": {
+     "dev": 21
+    },
+    "oracle": {
+     "with_oracle": 14,
+     "no_oracle": 7
+    },
+    "failures": {},
+    "issues_found": [],
+    "other_failures": []
+   },
+   "EN": {
+    "coverage": {
+     "statement": [
+      110,
+      139,
+      79.14
+     ],
+     "branch": [
+      84,
+      124,
+      67.74
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     203,
+     1209,
+     16.79
+    ],
+    "tested_triples": [
+     1208,
+     17681,
+     6.83
+    ],
+    "test_executions": 40,
+    "executions_by_suite": {
+     "dev": 21,
+     "new": 19
+    },
+    "oracle": {
+     "with_oracle": 33,
+     "no_oracle": 7
+    },
+    "failures": {
+     "F1": {
+      "executions": 1,
+      "configurations": 1,
+      "config_ids": [
+       "default-001"
+      ]
+     },
+     "F2": {
+      "executions": 1,
+      "configurations": 1,
+      "config_ids": [
+       "default-001"
+      ]
+     }
+    },
+    "issues_found": [
+     "F1",
+     "F2"
+    ],
+    "other_failures": []
+   },
+   "default_build_branches": 94
+  },
+  "ca2": {
+   "configurations": 28,
+   "builds": 28,
+   "seconds": 21.7,
+   "default_build_lines": null,
+   "E": {
+    "coverage": {
+     "statement": [
+      132,
+      139,
+      94.96
+     ],
+     "branch": [
+      102,
+      124,
+      82.26
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     1065,
+     1209,
+     88.09
+    ],
+    "tested_triples": [
+     11218,
+     17681,
+     63.45
+    ],
+    "test_executions": 532,
+    "executions_by_suite": {
+     "dev": 532
+    },
+    "oracle": {
+     "no_oracle": 532
+    },
+    "failures": {},
+    "issues_found": [],
+    "other_failures": []
+   },
+   "EN": {
+    "coverage": {
+     "statement": [
+      139,
+      139,
+      100.0
+     ],
+     "branch": [
+      116,
+      124,
+      93.55
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     1209,
+     1209,
+     100.0
+    ],
+    "tested_triples": [
+     13088,
+     17681,
+     74.02
+    ],
+    "test_executions": 1076,
+    "executions_by_suite": {
+     "dev": 532,
+     "new": 544
+    },
+    "oracle": {
+     "no_oracle": 532,
+     "with_oracle": 544
+    },
+    "failures": {
+     "F1": {
+      "executions": 9,
+      "configurations": 9,
+      "config_ids": [
+       "ca2-001",
+       "ca2-003",
+       "ca2-010",
+       "ca2-011",
+       "ca2-014",
+       "ca2-015",
+       "ca2-016",
+       "ca2-023",
+       "ca2-026"
+      ]
+     },
+     "F2": {
+      "executions": 6,
+      "configurations": 5,
+      "config_ids": [
+       "ca2-001",
+       "ca2-011",
+       "ca2-015",
+       "ca2-018",
+       "ca2-025"
+      ]
+     },
+     "F3": {
+      "executions": 14,
+      "configurations": 5,
+      "config_ids": [
+       "ca2-007",
+       "ca2-016",
+       "ca2-017",
+       "ca2-020",
+       "ca2-023"
+      ]
+     }
+    },
+    "issues_found": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "other_failures": []
+   }
+  },
+  "ca3": {
+   "configurations": 147,
+   "builds": 147,
+   "seconds": 117.2,
+   "default_build_lines": null,
+   "E": {
+    "coverage": {
+     "statement": [
+      132,
+      139,
+      94.96
+     ],
+     "branch": [
+      102,
+      124,
+      82.26
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     1065,
+     1209,
+     88.09
+    ],
+    "tested_triples": [
+     14490,
+     17681,
+     81.95
+    ],
+    "test_executions": 2775,
+    "executions_by_suite": {
+     "dev": 2775
+    },
+    "oracle": {
+     "no_oracle": 2723,
+     "with_oracle": 52
+    },
+    "failures": {},
+    "issues_found": [],
+    "other_failures": []
+   },
+   "EN": {
+    "coverage": {
+     "statement": [
+      139,
+      139,
+      100.0
+     ],
+     "branch": [
+      116,
+      124,
+      93.55
+     ],
+     "function": [
+      10,
+      10,
+      100.0
+     ]
+    },
+    "tested_pairs": [
+     1209,
+     1209,
+     100.0
+    ],
+    "tested_triples": [
+     17681,
+     17681,
+     100.0
+    ],
+    "test_executions": 5640,
+    "executions_by_suite": {
+     "dev": 2775,
+     "new": 2865
+    },
+    "oracle": {
+     "no_oracle": 2723,
+     "with_oracle": 2917
+    },
+    "failures": {
+     "F1": {
+      "executions": 45,
+      "configurations": 45,
+      "config_ids": [
+       "ca3-001",
+       "ca3-008",
+       "ca3-009",
+       "ca3-015",
+       "ca3-020",
+       "ca3-021",
+       "ca3-023",
+       "ca3-024",
+       "ca3-030",
+       "ca3-044",
+       "ca3-045",
+       "ca3-046"
+      ]
+     },
+     "F2": {
+      "executions": 34,
+      "configurations": 29,
+      "config_ids": [
+       "ca3-023",
+       "ca3-027",
+       "ca3-031",
+       "ca3-033",
+       "ca3-042",
+       "ca3-044",
+       "ca3-045",
+       "ca3-050",
+       "ca3-055",
+       "ca3-057",
+       "ca3-058",
+       "ca3-065"
+      ]
+     },
+     "F3": {
+      "executions": 71,
+      "configurations": 23,
+      "config_ids": [
+       "ca3-004",
+       "ca3-007",
+       "ca3-019",
+       "ca3-020",
+       "ca3-021",
+       "ca3-035",
+       "ca3-047",
+       "ca3-052",
+       "ca3-054",
+       "ca3-059",
+       "ca3-069",
+       "ca3-074"
+      ]
+     }
+    },
+    "issues_found": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "other_failures": []
+   }
+  }
+ },
+ "default_unreached": [
+  {
+   "line": 75,
+   "function": "ini_find_chars_or_comment",
+   "source": "while (*s && (!chars || !strchr(chars, *s))) {",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_INLINE_COMMENTS": 0,
+    "INI_INLINE_COMMENT_PREFIXES": ";"
+   }
+  },
+  {
+   "line": 76,
+   "function": "ini_find_chars_or_comment",
+   "source": "s++;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_INLINE_COMMENTS": 0,
+    "INI_INLINE_COMMENT_PREFIXES": ";"
+   }
+  },
+  {
+   "line": 104,
+   "function": "ini_parse_stream",
+   "source": "size_t max_line = INI_INITIAL_ALLOC;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 129,
+   "function": "ini_parse_stream",
+   "source": "line = (char*)ini_malloc(INI_INITIAL_ALLOC);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 130,
+   "function": "ini_parse_stream",
+   "source": "if (!line) {",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 131,
+   "function": "ini_parse_stream",
+   "source": "return -2;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_CUSTOM_ALLOCATOR": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 146,
+   "function": "ini_parse_stream",
+   "source": "while (max_line < INI_MAX_LINE &&",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 147,
+   "function": "ini_parse_stream",
+   "source": "offset == max_line - 1 && line[offset - 1] != '\\n') {",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 148,
+   "function": "ini_parse_stream",
+   "source": "max_line *= 2;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 149,
+   "function": "ini_parse_stream",
+   "source": "if (max_line > INI_MAX_LINE)",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 150,
+   "function": "ini_parse_stream",
+   "source": "max_line = INI_MAX_LINE;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 151,
+   "function": "ini_parse_stream",
+   "source": "new_line = ini_realloc(line, max_line);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 152,
+   "function": "ini_parse_stream",
+   "source": "if (!new_line) {",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 153,
+   "function": "ini_parse_stream",
+   "source": "ini_free(line);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_CUSTOM_ALLOCATOR": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 154,
+   "function": "ini_parse_stream",
+   "source": "return -2;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_CUSTOM_ALLOCATOR": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 156,
+   "function": "ini_parse_stream",
+   "source": "line = new_line;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 157,
+   "function": "ini_parse_stream",
+   "source": "if (reader(line + offset, (int)(max_line - offset), stream) == NULL)",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 158,
+   "function": "ini_parse_stream",
+   "source": "break;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 159,
+   "function": "ini_parse_stream",
+   "source": "offset += strlen(line + offset);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_REALLOC": 1,
+    "INI_USE_STACK": 0
+   }
+  },
+  {
+   "line": 167,
+   "function": "ini_parse_stream",
+   "source": "while (reader(abyss, sizeof(abyss), stream) != NULL) {",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 168,
+   "function": "ini_parse_stream",
+   "source": "if (!error)",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 169,
+   "function": "ini_parse_stream",
+   "source": "error = lineno;",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 170,
+   "function": "ini_parse_stream",
+   "source": "abyss_len = strlen(abyss);",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 171,
+   "function": "ini_parse_stream",
+   "source": "if (abyss_len > 0 && abyss[abyss_len - 1] == '\\n')",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 172,
+   "function": "ini_parse_stream",
+   "source": "break;",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {}
+  },
+  {
+   "line": 199,
+   "function": "ini_parse_stream",
+   "source": "error = lineno;",
+   "in_default_build": true,
+   "reached_by": {
+    "default_EN": true,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_MULTILINE": 1,
+    "handler_return_policy": "reject_flagged"
+   }
+  },
+  {
+   "line": 212,
+   "function": "ini_parse_stream",
+   "source": "if (!HANDLER(user, section, NULL, NULL) && !error)",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_CALL_HANDLER_ON_NEW_SECTION": 1
+   }
+  },
+  {
+   "line": 213,
+   "function": "ini_parse_stream",
+   "source": "error = lineno;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_CALL_HANDLER_ON_NEW_SECTION": 1,
+    "handler_return_policy": "reject_all"
+   }
+  },
+  {
+   "line": 245,
+   "function": "ini_parse_stream",
+   "source": "*end = '\\0';",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_NO_VALUE": 1
+   }
+  },
+  {
+   "line": 246,
+   "function": "ini_parse_stream",
+   "source": "name = ini_rstrip(start, end);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_NO_VALUE": 1
+   }
+  },
+  {
+   "line": 248,
+   "function": "ini_parse_stream",
+   "source": "ini_strncpy0(prev_name, name, sizeof(prev_name));",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_MULTILINE": 1,
+    "INI_ALLOW_NO_VALUE": 1
+   }
+  },
+  {
+   "line": 250,
+   "function": "ini_parse_stream",
+   "source": "if (!HANDLER(user, section, name, NULL) && !error)",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_NO_VALUE": 1
+   }
+  },
+  {
+   "line": 251,
+   "function": "ini_parse_stream",
+   "source": "error = lineno;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": false,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_ALLOW_NO_VALUE": 1,
+    "handler_return_policy": "reject_all"
+   }
+  },
+  {
+   "line": 260,
+   "function": "ini_parse_stream",
+   "source": "if (error)",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_STOP_ON_FIRST_ERROR": 1
+   }
+  },
+  {
+   "line": 261,
+   "function": "ini_parse_stream",
+   "source": "break;",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_STOP_ON_FIRST_ERROR": 1
+   }
+  },
+  {
+   "line": 266,
+   "function": "ini_parse_stream",
+   "source": "ini_free(line);",
+   "in_default_build": false,
+   "reached_by": {
+    "default_EN": false,
+    "ca3_E": true,
+    "ca3_EN": true
+   },
+   "settings_shared_by_configs_reaching_it": {
+    "INI_USE_STACK": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+t=2 took 1 s exit=0
+t=3 took 31 s exit=0

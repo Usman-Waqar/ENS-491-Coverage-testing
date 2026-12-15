@@ -1,0 +1,326 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.cx { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 1100px; }
+.cx h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.cx h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.cx p { margin: 0; line-height: 1.5; }
+.cx-lede { font-size: var(--cds-font-size-heading); max-width: 70ch; }
+.cx-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.cx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.cx-grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.cx-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.cx-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.cx-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cx-from { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cx-from b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.cx-good { color: var(--color-ok); }
+.cx-matrix { display: grid; grid-template-columns: auto 1fr 1fr; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; font-size: var(--cds-font-size-caption); }
+.cx-matrix > div { padding: var(--cds-pad-sm) var(--cds-pad-md); border-top: 1px solid var(--color-border-line); }
+.cx-matrix > .cx-mh { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); border-top: 0; }
+.cx-matrix > .cx-ml { font-weight: var(--cds-font-weight-medium); background: var(--color-panel); }
+.cx-legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cx-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.cx-chart { position: relative; min-height: 300px; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.cx-row-label { font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.cx-row-label b { font-weight: var(--cds-font-weight-medium); }
+.cx-bar-line { display: flex; align-items: center; gap: var(--cds-gap-sm); }
+.cx-track { flex: 1; height: 14px; position: relative; background: var(--cds-chart-grid); border-radius: 3px; min-width: 40px; }
+.cx-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.cx-val { width: 4.2em; text-align: right; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.cx-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); z-index: 2; white-space: nowrap; }
+.cx-table-wrap { overflow-x: auto; }
+.cx-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.cx-table th, .cx-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.cx-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.cx-table td.cx-num, .cx-table th.cx-num { text-align: right; font-variant-numeric: tabular-nums; }
+.cx-hit { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.cx-miss { color: var(--color-fg-muted); }
+.cx-no { color: var(--color-bad); }
+.cx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+.cx details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.cx details[open] summary { margin-bottom: var(--cds-gap-sm); }
+.cx ul { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+.cx code { font-size: 0.95em; }
+</style>
+
+<div class="cx">
+  <header id="intro" class="cx-intro">
+    <h1>Do covering arrays and new tests find more in inih?</h1>
+    <p class="cx-muted">ENS 491 Project 516 · subject: inih @ 611ab51 (C library for .ini files, 16 compile-time + 2 runtime options)</p>
+    <p class="cx-lede" data-read lang="en">Running all tests on covering-array configurations took statement coverage from
+      <b data-draw="lede-s1" data-source="scenarios" data-field="statement_pct" data-where="scenario=1">—</b> to
+      <b data-draw="lede-s4" data-source="scenarios" data-field="statement_pct" data-where="scenario=4b">—</b> and found
+      <b data-draw="lede-bugs" data-source="scenarios" data-field="bugs_found" data-where="scenario=4b">—</b> bugs; the existing tests alone found none, in any configuration.</p>
+  </header>
+
+  <section id="scenarios-explained" class="cx-card" data-embeddable>
+    <h2>The four scenarios</h2>
+    <p class="cx-muted">Every scenario with a covering array was run twice: once on the 2-way array (a) and once on the 3-way array (b).</p>
+    <div class="cx-matrix" role="table" aria-label="Scenario layout">
+      <div class="cx-mh" role="columnheader"></div>
+      <div class="cx-mh" role="columnheader">Default configuration (<span data-draw="m-c1" data-source="scenarios" data-field="configurations" data-where="scenario=1">—</span> configuration)</div>
+      <div class="cx-mh" role="columnheader">Covering arrays (2-way: <span data-draw="m-c2" data-source="scenarios" data-field="configurations" data-where="scenario=3a">—</span>, 3-way: <span data-draw="m-c3" data-source="scenarios" data-field="configurations" data-where="scenario=3b">—</span> configurations)</div>
+      <div class="cx-ml" role="rowheader">Existing tests (inih's own <span data-draw="m-e" data-source="facts" data-field="value" data-where="fact=existing_test_cases">—</span> test cases)</div>
+      <div role="cell"><b>Scenario 1</b></div>
+      <div role="cell"><b>Scenario 3</b> (3a, 3b)</div>
+      <div class="cx-ml" role="rowheader">Existing + new tests (<span data-draw="m-n" data-source="facts" data-field="value" data-where="fact=new_tests">—</span> new tests, <span data-draw="m-ni" data-source="facts" data-field="value" data-where="fact=new_test_inputs">—</span> inputs)</div>
+      <div role="cell"><b>Scenario 2</b></div>
+      <div role="cell"><b>Scenario 4</b> (4a, 4b)</div>
+    </div>
+  </section>
+
+  <section id="headline" class="cx-grid4">
+    <div class="cx-card" id="tile-stmt" data-embeddable>
+      <span class="cx-tile-label">Statement coverage, scenario 4b</span>
+      <span class="cx-big cx-good" data-draw="t-stmt" data-source="scenarios" data-field="statement_pct" data-where="scenario=4b">—</span>
+      <span class="cx-from">from <b data-draw="t-stmt0" data-source="scenarios" data-field="statement_pct" data-where="scenario=1">—</b> with existing tests on the default configuration</span>
+    </div>
+    <div class="cx-card" id="tile-branch" data-embeddable>
+      <span class="cx-tile-label">Branch coverage, scenario 4b</span>
+      <span class="cx-big cx-good" data-draw="t-br" data-source="scenarios" data-field="branch_pct" data-where="scenario=4b">—</span>
+      <span class="cx-from">from <b data-draw="t-br0" data-source="scenarios" data-field="branch_pct" data-where="scenario=1">—</b> in scenario 1</span>
+    </div>
+    <div class="cx-card" id="tile-pairs" data-embeddable>
+      <span class="cx-tile-label">Setting pairs tested, scenario 4</span>
+      <span class="cx-big cx-good" data-draw="t-pairs" data-source="scenarios" data-field="pairs_pct" data-where="scenario=4a">—</span>
+      <span class="cx-from">from <b data-draw="t-pairs0" data-source="scenarios" data-field="pairs_pct" data-where="scenario=1">—</b> in scenario 1, and <b data-draw="t-pairs3" data-source="scenarios" data-field="pairs_pct" data-where="scenario=3b">—</b> with existing tests on the arrays</span>
+    </div>
+    <div class="cx-card" id="tile-bugs" data-embeddable>
+      <span class="cx-tile-label">Bugs found, scenario 4</span>
+      <span class="cx-big cx-good" data-draw="t-bugs" data-source="scenarios" data-field="bugs_found" data-where="scenario=4b">—</span>
+      <span class="cx-from"><b data-draw="t-bugs2" data-source="scenarios" data-field="bugs_found" data-where="scenario=2">—</b> with new tests on the default configuration, <b data-draw="t-bugs3" data-source="scenarios" data-field="bugs_found" data-where="scenario=3b">—</b> with existing tests on the arrays</span>
+    </div>
+  </section>
+
+  <section class="cx-grid2">
+    <div class="cx-card" id="code-coverage" data-embeddable>
+      <h2>Code coverage of ini.c, by scenario</h2>
+      <p class="cx-muted">Share of the code that exists in at least one configuration (<span data-draw="d-l" data-source="facts" data-field="value" data-where="fact=lines_any_build">—</span> lines, <span data-draw="d-b" data-source="facts" data-field="value" data-where="fact=branches_any_build">—</span> branch outcomes). The default build contains only <span data-draw="d-ld" data-source="facts" data-field="value" data-where="fact=lines_default_build">—</span> of those lines.</p>
+      <div class="cx-legend"><span><span class="cx-key" data-draw="key-a"></span>Statements</span><span><span class="cx-key" data-draw="key-b"></span>Branch outcomes</span></div>
+      <div class="cx-chart" data-draw="chart-code" data-source="scenarios" role="img" aria-label="Statement and branch coverage for scenarios 1, 2, 3a, 3b, 4a and 4b"></div>
+    </div>
+    <div class="cx-card" id="setting-coverage" data-embeddable>
+      <h2>Setting combinations actually tested</h2>
+      <p class="cx-muted">Share of all valid pairs (<span data-draw="d-p" data-source="facts" data-field="value" data-where="fact=required_pairs">—</span>) and triples (<span data-draw="d-t" data-source="facts" data-field="value" data-where="fact=required_triples">—</span>) of option values that some test ran with. Existing tests can't vary the two runtime options, so they stop below 100%.</p>
+      <div class="cx-legend"><span><span class="cx-key" data-draw="key-c"></span>Pairs</span><span><span class="cx-key" data-draw="key-d"></span>Triples</span></div>
+      <div class="cx-chart" data-draw="chart-tway" data-source="scenarios" role="img" aria-label="Share of setting pairs and triples tested for each scenario"></div>
+    </div>
+  </section>
+
+  <section class="cx-card" id="scenario-table" data-embeddable>
+    <h2>All six runs</h2>
+    <div class="cx-table-wrap">
+      <table class="cx-table" data-source="scenarios" data-row-key="scenario">
+        <thead><tr>
+          <th data-field="scenario">#</th><th data-field="tests">Tests</th><th data-field="configuration_set">Configurations</th>
+          <th class="cx-num" data-field="configurations">Configs</th><th class="cx-num" data-field="builds">Builds</th>
+          <th class="cx-num" data-field="test_runs">Test runs</th><th class="cx-num" data-field="statement_pct">Statement %</th>
+          <th class="cx-num" data-field="branch_pct">Branch %</th><th class="cx-num" data-field="function_pct">Function %</th>
+          <th class="cx-num" data-field="pairs_pct">Pairs %</th><th class="cx-num" data-field="triples_pct">Triples %</th>
+          <th data-field="bugs">Bugs</th><th class="cx-num" data-field="seconds">Seconds</th>
+        </tr></thead>
+        <tbody data-draw="scenario-rows"></tbody>
+      </table>
+    </div>
+    <p class="cx-muted">Test runs = test cases × configurations they ran in. Seconds = building, testing, coverage and memory checks for both test suites together.</p>
+  </section>
+
+  <section class="cx-card" id="bugs" data-embeddable>
+    <h2>Which scenario finds which bug</h2>
+    <p class="cx-muted">Number of configurations in which the bug showed up (0 = not found).</p>
+    <div class="cx-table-wrap">
+      <table class="cx-table" data-source="bugs" data-row-key="bug">
+        <thead><tr>
+          <th data-field="bug">Bug</th><th data-field="what">What goes wrong</th>
+          <th class="cx-num" data-field="s1">1</th><th class="cx-num" data-field="s2">2</th><th class="cx-num" data-field="s3a">3a</th>
+          <th class="cx-num" data-field="s3b">3b</th><th class="cx-num" data-field="s4a">4a</th><th class="cx-num" data-field="s4b">4b</th>
+        </tr></thead>
+        <tbody data-draw="bug-rows"></tbody>
+      </table>
+    </div>
+    <p class="cx-muted" data-read lang="en">F1 and F2 need only the right input, so the new tests find them even in the default configuration. F3 needs a non-default setting (INI_MAX_NAME=1 with multi-line values), so only the covering arrays expose it, and only the new tests can see it, because the existing tests have no expected output for those configurations.</p>
+  </section>
+
+  <section class="cx-card" id="default-gaps" data-embeddable>
+    <h2>Step 1: code the default configuration can't reach</h2>
+    <p class="cx-muted">Lines the existing tests miss on the default configuration, the settings every configuration that reached them shared, and which scenarios reach them. These gaps were the targets for the new tests.</p>
+    <div class="cx-table-wrap">
+      <table class="cx-table" data-source="default_gaps" data-row-key="lines">
+        <thead><tr>
+          <th data-field="lines">ini.c lines</th><th data-field="in_default_build">In default build</th><th data-field="needs">Needs</th>
+          <th data-field="new_tests_default">New tests, default</th><th data-field="scenario3">Scenario 3</th><th data-field="scenario4">Scenario 4</th>
+        </tr></thead>
+        <tbody data-draw="gap-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cx-card" id="new-tests" data-embeddable>
+    <h2>Step 2: the new tests</h2>
+    <p class="cx-muted">Each test is an input file; its correct output is predicted for every configuration by a reference model of inih. Results are from the 3-way array (<span data-draw="m-c4" data-source="scenarios" data-field="configurations" data-where="scenario=3b">—</span> configurations). N13 and N14 run only where a custom allocator is configured.</p>
+    <div class="cx-table-wrap">
+      <table class="cx-table" data-source="new_tests" data-row-key="file">
+        <thead><tr>
+          <th data-field="test">Test</th><th data-field="title">What it does</th><th data-field="targets">Options it targets</th>
+          <th class="cx-num" data-field="passed_ca3">Passed</th><th class="cx-num" data-field="failed_ca3">Failed</th>
+        </tr></thead>
+        <tbody data-draw="test-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cx-card" id="checking" data-embeddable>
+    <h2>How the results were checked</h2>
+    <div class="cx-facts">
+      <div><span class="cx-tile-label">Reference model vs real library</span>
+        <p><b data-draw="f-cmp" data-source="facts" data-field="value" data-where="fact=model_comparisons">—</b> random input/configuration pairs across
+          <b data-draw="f-cfg" data-source="facts" data-field="value" data-where="fact=model_configurations">—</b> configurations, with
+          <b data-draw="f-mis" data-source="facts" data-field="value" data-where="fact=model_mismatches">—</b> differences.</p></div>
+      <div><span class="cx-tile-label">Failures explained</span>
+        <p><b data-draw="f-exp" data-source="facts" data-field="value" data-where="fact=failing_runs_explained">—</b> of
+          <b data-draw="f-fail" data-source="facts" data-field="value" data-where="fact=failing_runs">—</b> failing test runs are explained exactly by the two documented deviations below.</p></div>
+      <div><span class="cx-tile-label">Memory errors</span>
+        <p>Every run also used AddressSanitizer and UndefinedBehaviorSanitizer. No crashes or memory errors occurred.</p></div>
+    </div>
+    <details id="definitions">
+      <summary>Definitions and limits</summary>
+      <ul data-read lang="en">
+        <li><b>Existing tests:</b> inih's own test programs (tests/unittest*.c), unchanged. Their expected outputs exist only for the developers' own configurations; elsewhere they can only catch crashes.</li>
+        <li><b>New tests:</b> written by Claude acting as the test-generation agent, aimed at the high-risk interaction groups the default configuration can't exercise. Test N15 was added after the first run left one line (ini.c 199) uncovered.</li>
+        <li><b>Reference model:</b> follows inih's code, except in two places where it follows the documentation: D1, an overlong line is discarded up to its newline and the next line is read; D2, a continuation is reported under the same key as the line it continues.</li>
+        <li><b>Covering arrays:</b> made by the project's built-in generator (not NIST ACTS) and checked independently for 100% of valid pairs (2-way) and triples (3-way).</li>
+        <li><b>Coverage:</b> measured with gcov and unioned over all configurations of a run.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<script>
+(function () {
+  const fmtPct = (v) => (v == null || v === '' ? '—' : `${+v}%`);
+  const rowOf = (id, key, val) => {
+    const d = dash.data(id);
+    return d.status === 'ok' ? d.data.find((r) => String(r[key]) === val) : null;
+  };
+  const cell = (name, id, key, val, field, fmt) => dash.draw(name, (el) => {
+    const r = rowOf(id, key, val);
+    el.textContent = r ? fmt(r[field]) : '—';
+    el.classList.toggle('dash-skeleton', dash.data(id).status === 'loading');
+  });
+  const pct = (name, s, f) => cell(name, 'scenarios', 'scenario', s, f, fmtPct);
+  const num = (name, s, f) => cell(name, 'scenarios', 'scenario', s, f, (v) => String(+v));
+  pct('lede-s1', '1', 'statement_pct'); pct('lede-s4', '4b', 'statement_pct'); num('lede-bugs', '4b', 'bugs_found');
+  pct('t-stmt', '4b', 'statement_pct'); pct('t-stmt0', '1', 'statement_pct');
+  pct('t-br', '4b', 'branch_pct'); pct('t-br0', '1', 'branch_pct');
+  pct('t-pairs', '4a', 'pairs_pct'); pct('t-pairs0', '1', 'pairs_pct'); pct('t-pairs3', '3b', 'pairs_pct');
+  num('t-bugs', '4b', 'bugs_found'); num('t-bugs2', '2', 'bugs_found'); num('t-bugs3', '3b', 'bugs_found');
+  const fact = (name, f) => cell(name, 'facts', 'fact', f, 'value', (v) => d3.format(',')(+v));
+  fact('f-cmp', 'model_comparisons'); fact('f-cfg', 'model_configurations'); fact('f-mis', 'model_mismatches');
+  fact('f-exp', 'failing_runs_explained'); fact('f-fail', 'failing_runs');
+  [['m-e', 'existing_test_cases'], ['m-n', 'new_tests'], ['m-ni', 'new_test_inputs'], ['d-l', 'lines_any_build'],
+   ['d-b', 'branches_any_build'], ['d-ld', 'lines_default_build'], ['d-p', 'required_pairs'], ['d-t', 'required_triples']]
+    .forEach(([n, f]) => fact(n, f));
+  [['m-c1', '1'], ['m-c2', '3a'], ['m-c3', '3b'], ['m-c4', '3b']].forEach(([n, sc]) => num(n, sc, 'configurations'));
+
+  ['key-a', 'key-b', 'key-c', 'key-d'].forEach((k, i) => dash.draw(k, (el) => { el.style.background = dash.colors[i % 2]; }));
+
+  function bars(el, series) {
+    const d = dash.data('scenarios');
+    el.replaceChildren();
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') {
+      const p = document.createElement('p');
+      p.className = 'cx-muted';
+      p.textContent = d.status === 'error' ? 'The results file could not be loaded.' : '—';
+      el.append(p);
+      return;
+    }
+    const tip = document.createElement('div');
+    tip.className = 'cx-tip';
+    tip.hidden = true;
+    d.data.forEach((r) => {
+      const lab = document.createElement('div');
+      lab.className = 'cx-row-label';
+      const b = document.createElement('b');
+      b.textContent = r.scenario;
+      lab.append(b, document.createTextNode(` · ${r.tests} · ${r.configuration_set}`));
+      el.append(lab);
+      series.forEach((s, i) => {
+        const line = document.createElement('div');
+        line.className = 'cx-bar-line';
+        const track = document.createElement('div');
+        track.className = 'cx-track';
+        const bar = document.createElement('div');
+        bar.className = 'cx-bar';
+        bar.style.width = `${Math.max(0, Math.min(100, +r[s.field]))}%`;
+        bar.style.background = dash.colors[i];
+        track.append(bar);
+        const val = document.createElement('span');
+        val.className = 'cx-val';
+        val.dataset.source = 'scenarios';
+        val.dataset.field = s.field;
+        val.dataset.where = `scenario=${r.scenario}`;
+        val.textContent = fmtPct(r[s.field]);
+        line.append(track, val);
+        line.addEventListener('pointermove', (ev) => {
+          const box = el.getBoundingClientRect();
+          tip.textContent = `Scenario ${r.scenario}, ${s.label}: ${fmtPct(r[s.field])}`;
+          tip.hidden = false;
+          const x = Math.min(ev.clientX - box.left + 12, Math.max(0, box.width - tip.offsetWidth));
+          tip.style.left = `${x}px`;
+          tip.style.top = `${ev.clientY - box.top + 12}px`;
+        });
+        line.addEventListener('pointerleave', () => { tip.hidden = true; });
+        el.append(line);
+      });
+    });
+    el.append(tip);
+  }
+  dash.draw('chart-code', (el) => bars(el, [{ field: 'statement_pct', label: 'statements' }, { field: 'branch_pct', label: 'branch outcomes' }]));
+  dash.draw('chart-tway', (el) => bars(el, [{ field: 'pairs_pct', label: 'setting pairs' }, { field: 'triples_pct', label: 'setting triples' }]));
+
+  function rows(el, id, key, cols) {
+    const d = dash.data(id);
+    el.replaceChildren();
+    if (d.status !== 'ok') {
+      if (d.status === 'error') {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = cols.length;
+        td.textContent = 'This table could not be loaded.';
+        tr.append(td);
+        el.append(tr);
+      }
+      return;
+    }
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(String(r[key]));
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        if (c.num) td.className = 'cx-num';
+        const v = r[c.f];
+        td.textContent = c.fmt ? c.fmt(v) : (v == null ? '' : String(v));
+        if (c.cls) td.classList.add(c.cls(v));
+        tr.append(td);
+      });
+      el.append(tr);
+    });
+  }
+  const yesno = (v) => (v === 'yes' ? 'cx-hit' : 'cx-no');
+  dash.draw('scenario-rows', (el) => rows(el, 'scenarios', 'scenario', [
+    { f: 'scenario' }, { f: 'tests' }, { f: 'configuration_set' }, { f: 'configurations', num: 1 }, { f: 'builds', num: 1 },
+    { f: 'test_runs', num: 1, fmt: (v) => d3.format(',')(+v) }, { f: 'statement_pct', num: 1 }, { f: 'branch_pct', num: 1 },
+    { f: 'function_pct', num: 1 }, { f: 'pairs_pct', num: 1 }, { f: 'triples_pct', num: 1 }, { f: 'bugs' }, { f: 'seconds', num: 1 }]));
+  const found = (v) => (+v > 0 ? 'cx-hit' : 'cx-miss');
+  dash.draw('bug-rows', (el) => rows(el, 'bugs', 'bug', [
+    { f: 'bug' }, { f: 'what' }, ...['s1', 's2', 's3a', 's3b', 's4a', 's4b'].map((f) => ({ f, num: 1, cls: found }))]));
+  dash.draw('gap-rows', (el) => rows(el, 'default_gaps', 'lines', [
+    { f: 'lines' }, { f: 'in_default_build' }, { f: 'needs' },
+    { f: 'new_tests_default', cls: yesno }, { f: 'scenario3', cls: yesno }, { f: 'scenario4', cls: yesno }]));
+  dash.draw('test-rows', (el) => rows(el, 'new_tests', 'file', [
+    { f: 'test' }, { f: 'title' }, { f: 'targets' }, { f: 'passed_ca3', num: 1 },
+    { f: 'failed_ca3', num: 1, cls: (v) => (+v > 0 ? 'cx-no' : 'cx-miss') }]));
+})();
+</script>

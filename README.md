@@ -32,6 +32,8 @@ python3 -m pytest -q tests              # 30 unit tests
 
 **Full tables with plain-language explanations: [RESULTS.md](RESULTS.md).**
 
+**Supervisor experiment (4 scenarios: existing vs new tests × default configuration vs 2-way/3-way covering arrays): [EXPERIMENTS.md](EXPERIMENTS.md).** Reproduce with `experiments/run_all.sh`.
+
 | | Statement | Branch outcomes | Functions | Configurations |
 |---|---|---|---|---|
 | Developer suite (16 variants in `tests/meson.build`, developer drivers) | 94.24% | 80.65% | 100% | 13 builds |

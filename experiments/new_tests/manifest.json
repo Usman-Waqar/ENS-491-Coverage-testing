@@ -1,0 +1,376 @@
+[
+ {
+  "id": "N01",
+  "file": "n01_line_length_ladder.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE",
+   "api_entry_point"
+  ],
+  "title": "Line-length ladder",
+  "what": "Lines of 2 to 300 characters, dense around every buffer size in the model (2, 5, 20, 200, 256). Which lines fit, which are cut and reported as errors, and how a heap buffer grows all depend on the buffer options together.",
+  "driver": "new_tests",
+  "bytes": 3235,
+  "lines": 37
+ },
+ {
+  "id": "N02",
+  "file": "n02_line_length_ladder_crlf.ini",
+  "groups": [
+   "G_heap_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE"
+  ],
+  "title": "Line-length ladder, Windows line endings",
+  "what": "Same ladder with \\r\\n endings: the extra \\r byte moves every boundary by one.",
+  "driver": "new_tests",
+  "bytes": 3272,
+  "lines": 37
+ },
+ {
+  "id": "N03",
+  "file": "n03a_eof_len3.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE",
+   "api_entry_point"
+  ],
+  "title": "Last line without newline (3 characters)",
+  "what": "File ends without a newline exactly at a buffer boundary (3 = 5-2), so the reader returns end-of-file inside the growth/discard logic.",
+  "driver": "new_tests",
+  "bytes": 7,
+  "lines": 2
+ },
+ {
+  "id": "N03",
+  "file": "n03b_eof_len4.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE",
+   "api_entry_point"
+  ],
+  "title": "Last line without newline (4 characters)",
+  "what": "As above, 4 = 5-1.",
+  "driver": "new_tests",
+  "bytes": 8,
+  "lines": 2
+ },
+ {
+  "id": "N03",
+  "file": "n03c_eof_len18.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE",
+   "api_entry_point"
+  ],
+  "title": "Last line without newline (18 characters)",
+  "what": "As above, 18 = 20-2.",
+  "driver": "new_tests",
+  "bytes": 22,
+  "lines": 2
+ },
+ {
+  "id": "N03",
+  "file": "n03d_eof_len19.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC",
+   "INI_MAX_LINE",
+   "api_entry_point"
+  ],
+  "title": "Last line without newline (19 characters)",
+  "what": "As above, 19 = 20-1.",
+  "driver": "new_tests",
+  "bytes": 23,
+  "lines": 2
+ },
+ {
+  "id": "N04",
+  "file": "n04_nul_after_overlong.ini",
+  "groups": [
+   "G_heap_buffer",
+   "G_reader_buffer"
+  ],
+  "options": [
+   "INI_MAX_LINE",
+   "INI_INITIAL_ALLOC",
+   "INI_ALLOW_REALLOC",
+   "api_entry_point"
+  ],
+  "title": "Overlong lines ending in a NUL byte",
+  "what": "Two lines of 300 and 301 characters whose last byte before the newline is NUL, each followed by a short valid line. The valid lines must still be read. Two lengths so that for every buffer size at least one line puts the NUL in the last discarded chunk.",
+  "contains_nul": true,
+  "driver": "new_tests",
+  "bytes": 634,
+  "lines": 6
+ },
+ {
+  "id": "N05",
+  "file": "n05_continuation_name_lengths.ini",
+  "groups": [
+   "G_continuation"
+  ],
+  "options": [
+   "INI_ALLOW_MULTILINE",
+   "INI_MAX_NAME"
+  ],
+  "title": "Multi-line values under keys of many lengths",
+  "what": "Keys of 1, 7, 8, 9, 49, 50, 51 and 60 characters, each continued on an indented line. Every continuation must be reported under the same key.",
+  "driver": "new_tests",
+  "bytes": 383,
+  "lines": 17
+ },
+ {
+  "id": "N06",
+  "file": "n06_continuation_comments.ini",
+  "groups": [
+   "G_continuation",
+   "G_comment_prefixes"
+  ],
+  "options": [
+   "INI_ALLOW_MULTILINE",
+   "INI_ALLOW_INLINE_COMMENTS",
+   "INI_INLINE_COMMENT_PREFIXES",
+   "INI_START_COMMENT_PREFIXES"
+  ],
+  "title": "Continuation lines with comments",
+  "what": "Continuations that contain inline comments, indented lines that start with ';' or '#', a comment without a space before it, and a tab-indented continuation.",
+  "driver": "new_tests",
+  "bytes": 123,
+  "lines": 9
+ },
+ {
+  "id": "N07",
+  "file": "n07_comment_prefix_matrix.ini",
+  "groups": [
+   "G_comment_prefixes"
+  ],
+  "options": [
+   "INI_START_COMMENT_PREFIXES",
+   "INI_ALLOW_INLINE_COMMENTS",
+   "INI_INLINE_COMMENT_PREFIXES"
+  ],
+  "title": "Comment characters everywhere",
+  "what": "';' and '#' at line start, after a value with and without a space, inside a section header, and lines that are only a comment after '='.",
+  "driver": "new_tests",
+  "bytes": 175,
+  "lines": 13
+ },
+ {
+  "id": "N08",
+  "file": "n08a_bom_then_hash_comment.ini",
+  "groups": [
+   "G_bom_comment"
+  ],
+  "options": [
+   "INI_ALLOW_BOM",
+   "INI_START_COMMENT_PREFIXES"
+  ],
+  "title": "Byte-order mark followed by a '#' comment",
+  "what": "Whether line 1 is a comment depends on BOM handling and on which characters start comments.",
+  "driver": "new_tests",
+  "bytes": 21,
+  "lines": 3
+ },
+ {
+  "id": "N08",
+  "file": "n08b_bom_then_key.ini",
+  "groups": [
+   "G_bom_comment"
+  ],
+  "options": [
+   "INI_ALLOW_BOM"
+  ],
+  "title": "Byte-order mark followed by a key",
+  "what": "With BOM handling off, the three BOM bytes become part of the key name.",
+  "driver": "new_tests",
+  "bytes": 15,
+  "lines": 3
+ },
+ {
+  "id": "N08",
+  "file": "n08c_partial_bom.ini",
+  "groups": [
+   "G_bom_comment"
+  ],
+  "options": [
+   "INI_ALLOW_BOM"
+  ],
+  "title": "Only two of the three BOM bytes",
+  "what": "A partial byte-order mark must not be skipped.",
+  "driver": "new_tests",
+  "bytes": 14,
+  "lines": 3
+ },
+ {
+  "id": "N08",
+  "file": "n08d_bom_then_semicolon_comment.ini",
+  "groups": [
+   "G_bom_comment"
+  ],
+  "options": [
+   "INI_ALLOW_BOM",
+   "INI_START_COMMENT_PREFIXES"
+  ],
+  "title": "Byte-order mark followed by a ';' comment",
+  "what": "As N08a with ';'.",
+  "driver": "new_tests",
+  "bytes": 16,
+  "lines": 2
+ },
+ {
+  "id": "N09",
+  "file": "n09_no_value_lines.ini",
+  "groups": [
+   "G_no_value",
+   "G_error_flow"
+  ],
+  "options": [
+   "INI_ALLOW_NO_VALUE",
+   "INI_ALLOW_MULTILINE",
+   "handler_return_policy",
+   "INI_STOP_ON_FIRST_ERROR"
+  ],
+  "title": "Keys without values",
+  "what": "Name-only lines (with and without a comment), a continuation of a name-only line, a line the callback rejects, and lines after it.",
+  "driver": "new_tests",
+  "bytes": 94,
+  "lines": 9
+ },
+ {
+  "id": "N10",
+  "file": "n10_error_flow.ini",
+  "groups": [
+   "G_error_flow"
+  ],
+  "options": [
+   "INI_STOP_ON_FIRST_ERROR",
+   "handler_return_policy",
+   "INI_CALL_HANDLER_ON_NEW_SECTION"
+  ],
+  "title": "Several errors in one file",
+  "what": "An unclosed section, a line without '=', a rejected value, and repeated sections. The reported error line and where parsing stops depend on three options.",
+  "driver": "new_tests",
+  "bytes": 86,
+  "lines": 10
+ },
+ {
+  "id": "N11",
+  "file": "n11_section_name_lengths.ini",
+  "groups": [
+   "G_heap_buffer"
+  ],
+  "options": [
+   "INI_MAX_SECTION",
+   "INI_MAX_LINE"
+  ],
+  "title": "Section names of many lengths",
+  "what": "Section names of 0, 1, 7, 8, 9, 49, 50, 51 and 250 characters. Each is cut to INI_MAX_SECTION-1; the longest also interacts with the line-buffer size.",
+  "driver": "new_tests",
+  "bytes": 502,
+  "lines": 18
+ },
+ {
+  "id": "N12",
+  "file": "n12_repeated_sections.ini",
+  "groups": [
+   "G_error_flow"
+  ],
+  "options": [
+   "INI_CALL_HANDLER_ON_NEW_SECTION",
+   "handler_return_policy",
+   "INI_STOP_ON_FIRST_ERROR"
+  ],
+  "title": "Repeated and empty sections",
+  "what": "The same section opened several times, and sections with no keys, so the section callback and its return value matter.",
+  "driver": "new_tests",
+  "bytes": 31,
+  "lines": 8
+ },
+ {
+  "id": "N15",
+  "file": "n15_rejected_continuation.ini",
+  "groups": [
+   "G_continuation",
+   "G_error_flow"
+  ],
+  "options": [
+   "INI_ALLOW_MULTILINE",
+   "handler_return_policy",
+   "INI_STOP_ON_FIRST_ERROR"
+  ],
+  "title": "The program rejects a continuation line",
+  "what": "The continuation of key 'user' carries the value the callback rejects (parse_error), so the error is raised on the continuation line itself. Added after the first run showed that no test reached this error path (ini.c line 199).",
+  "driver": "new_tests",
+  "bytes": 38,
+  "lines": 4
+ },
+ {
+  "id": "N13",
+  "file": "n13_malloc_fails.ini",
+  "groups": [
+   "G_custom_alloc"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_CUSTOM_ALLOCATOR"
+  ],
+  "title": "Memory allocation fails",
+  "what": "Run by a driver whose ini_malloc always fails (only in configurations with the custom allocator): the parser must return -2 without calling the program.",
+  "driver": "new_tests_failmalloc",
+  "bytes": 8,
+  "lines": 2
+ },
+ {
+  "id": "N14",
+  "file": "n14_realloc_fails.ini",
+  "groups": [
+   "G_custom_alloc",
+   "G_heap_buffer"
+  ],
+  "options": [
+   "INI_USE_STACK",
+   "INI_CUSTOM_ALLOCATOR",
+   "INI_ALLOW_REALLOC",
+   "INI_INITIAL_ALLOC"
+  ],
+  "title": "Buffer growth fails",
+  "what": "Run by a driver whose ini_realloc always fails (custom allocator with realloc): when a line needs a bigger buffer the parser must free memory and return -2.",
+  "driver": "new_tests_failrealloc",
+  "bytes": 51,
+  "lines": 3
+ }
+]

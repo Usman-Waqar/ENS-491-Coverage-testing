@@ -1,0 +1,15 @@
+{
+  "required": 1209,
+  "infeasible": 10,
+  "covered_by_seeds": 0,
+  "rows_generated": 28,
+  "uncovered_left": 0,
+  "relations": {
+    "R1": {
+      "strength": 2,
+      "options": 18,
+      "required": 1209
+    }
+  },
+  "strategy": "one-level"
+}

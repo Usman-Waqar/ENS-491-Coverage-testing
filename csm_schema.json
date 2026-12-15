@@ -306,6 +306,8 @@
               "args": { "type": "array", "items": { "type": "string" } },
               "baseline_proxy_for": { "type": "string" },
               "baseline_valid_when": { "$ref": "#/$defs/condition" },
+              "env": { "type": "object", "additionalProperties": { "type": "string" },
+                       "description": "Environment variables set when the driver runs (e.g. fault injection)." },
               "notes": { "type": "string" }
             }
           }
