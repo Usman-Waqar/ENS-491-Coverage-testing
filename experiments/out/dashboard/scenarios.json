@@ -1,0 +1,128 @@
+{
+ "rows": [
+  {
+   "scenario": "1",
+   "tests": "Existing tests",
+   "configuration_set": "Default configuration",
+   "configurations": 1,
+   "builds": 1,
+   "test_runs": 21,
+   "statement_pct": 74.1,
+   "branch_pct": 56.45,
+   "function_pct": 100.0,
+   "lines_covered": 103,
+   "lines_total": 139,
+   "pairs_pct": 16.79,
+   "triples_pct": 6.83,
+   "bugs_found": 0,
+   "bugs": "none",
+   "seconds": 2
+  },
+  {
+   "scenario": "2",
+   "tests": "Existing + new tests",
+   "configuration_set": "Default configuration",
+   "configurations": 1,
+   "builds": 1,
+   "test_runs": 40,
+   "statement_pct": 79.14,
+   "branch_pct": 67.74,
+   "function_pct": 100.0,
+   "lines_covered": 110,
+   "lines_total": 139,
+   "pairs_pct": 16.79,
+   "triples_pct": 6.83,
+   "bugs_found": 2,
+   "bugs": "F1, F2",
+   "seconds": 2
+  },
+  {
+   "scenario": "3a",
+   "tests": "Existing tests",
+   "configuration_set": "2-way covering array",
+   "configurations": 28,
+   "builds": 28,
+   "test_runs": 532,
+   "statement_pct": 94.96,
+   "branch_pct": 82.26,
+   "function_pct": 100.0,
+   "lines_covered": 132,
+   "lines_total": 139,
+   "pairs_pct": 88.09,
+   "triples_pct": 63.45,
+   "bugs_found": 0,
+   "bugs": "none",
+   "seconds": 21.7
+  },
+  {
+   "scenario": "3b",
+   "tests": "Existing tests",
+   "configuration_set": "3-way covering array",
+   "configurations": 147,
+   "builds": 147,
+   "test_runs": 2775,
+   "statement_pct": 94.96,
+   "branch_pct": 82.26,
+   "function_pct": 100.0,
+   "lines_covered": 132,
+   "lines_total": 139,
+   "pairs_pct": 88.09,
+   "triples_pct": 81.95,
+   "bugs_found": 0,
+   "bugs": "none",
+   "seconds": 117.2
+  },
+  {
+   "scenario": "4a",
+   "tests": "Existing + new tests",
+   "configuration_set": "2-way covering array",
+   "configurations": 28,
+   "builds": 28,
+   "test_runs": 1076,
+   "statement_pct": 100.0,
+   "branch_pct": 93.55,
+   "function_pct": 100.0,
+   "lines_covered": 139,
+   "lines_total": 139,
+   "pairs_pct": 100.0,
+   "triples_pct": 74.02,
+   "bugs_found": 3,
+   "bugs": "F1, F2, F3",
+   "seconds": 21.7
+  },
+  {
+   "scenario": "4b",
+   "tests": "Existing + new tests",
+   "configuration_set": "3-way covering array",
+   "configurations": 147,
+   "builds": 147,
+   "test_runs": 5640,
+   "statement_pct": 100.0,
+   "branch_pct": 93.55,
+   "function_pct": 100.0,
+   "lines_covered": 139,
+   "lines_total": 139,
+   "pairs_pct": 100.0,
+   "triples_pct": 100.0,
+   "bugs_found": 3,
+   "bugs": "F1, F2, F3",
+   "seconds": 117.2
+  }
+ ],
+ "meta": [
+  {
+   "label": "dashboard_data.py",
+   "value": "#!/usr/bin/env python3\n\"\"\"Export the experiment results as JSON data files ({rows, meta}) for the results dashboard.\n\nReads experiments/out/metrics.json, model_validation.json, failure_triage.json, the 3-way run\nsummary and experiments/new_tests/manifest.json. Writes experiments/out/dashboard/*.json.\n\"\"\"\n\nimport collections\nimport json\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nOUT = HERE / \"out\"\nDST = OUT / \"dashboard\"\nCODE = Path(__file__).read_text()\nROWS = [(\"1\", \"Existing tests\", \"default\", \"E\"), (\"2\", \"Existing + new tests\", \"default\", \"EN\"),\n        (\"3a\", \"Existing tests\", \"ca2\", \"E\"), (\"3b\", \"Existing tests\", \"ca3\", \"E\"),\n        (\"4a\", \"Existing + new tests\", \"ca2\", \"EN\"), (\"4b\", \"Existing + new tests\", \"ca3\", \"EN\")]\nSET_NAME = {\"default\": \"Default configuration\", \"ca2\": \"2-way covering array\", \"ca3\": \"3-way covering array\"}\nBUGS = {\"F1\": \"Too-long line ending in a NUL byte: the next valid line is silently dropped\",\n        \"F2\": \"Continuation of a long key is reported under a shortened, different key\",\n        \"F3\": \"INI_MAX_NAME=1 silently disables multi-line values\"}\n\n\ndef write(name, rows, inputs):\n    meta = [{\"label\": \"dashboard_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Input\", \"value\": \", \".join(inputs)},\n            {\"label\": \"Generated\", \"value\": datetime.now(timezone.utc).isoformat(timespec=\"seconds\")}]\n    (DST / f\"{name}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\n\n\ndef main():\n    DST.mkdir(parents=True, exist_ok=True)\n    m = json.loads((OUT / \"metrics.json\").read_text())\n    S = m[\"sets\"]\n    scen = []\n    for sid, suite_name, s, suite in ROWS:\n        x = S[s][suite]\n        scen.append({\"scenario\": sid, \"tests\": suite_name, \"configuration_set\": SET_NAME[s],\n                     \"configurations\": S[s][\"configurations\"], \"builds\": S[s][\"builds\"],\n                     \"test_runs\": x[\"test_executions\"],\n                     \"statement_pct\": x[\"coverage\"][\"statement\"][2], \"branch_pct\": x[\"coverage\"][\"branch\"][2],\n                     \"function_pct\": x[\"coverage\"][\"function\"][2],\n                     \"lines_covered\": x[\"coverage\"][\"statement\"][0], \"lines_total\": x[\"coverage\"][\"statement\"][1],\n                     \"pairs_pct\": x[\"tested_pairs\"][2], \"triples_pct\": x[\"tested_triples\"][2],\n                     \"bugs_found\": len(x[\"issues_found\"]), \"bugs\": \", \".join(x[\"issues_found\"]) or \"none\",\n                     \"seconds\": S[s][\"seconds\"]})\n    write(\"scenarios\", scen, [\"experiments/out/metrics.json\"])\n\n    bugs = []\n    for bid, what in BUGS.items():\n        row = {\"bug\": bid, \"what\": what}\n        for sid, _, s, suite in ROWS:\n            f = S[s][suite][\"failures\"].get(bid)\n            row[\"s\" + sid] = f[\"configurations\"] if f else 0\n        bugs.append(row)\n    write(\"bugs\", bugs, [\"experiments/out/metrics.json\"])\n\n    ca3 = json.loads((OUT / \"ca3\" / \"summary.json\").read_text())\n    per = collections.defaultdict(collections.Counter)\n    for c in ca3[\"configurations\"]:\n        for x in c[\"tests\"][\"cases\"]:\n            if x[\"driver\"].startswith(\"new\") and x[\"case\"] != \"<driver>\":\n                per[x[\"case\"]][x[\"status\"]] += 1\n    manifest = sorted(json.loads((HERE / \"new_tests\" / \"manifest.json\").read_text()), key=lambda t: (t[\"id\"], t[\"file\"]))\n    tests = [{\"test\": t[\"id\"], \"file\": t[\"file\"], \"title\": t[\"title\"], \"targets\": \", \".join(t[\"options\"]),\n              \"passed_ca3\": per[t[\"file\"]].get(\"pass\", 0), \"failed_ca3\": per[t[\"file\"]].get(\"fail\", 0)}\n             for t in manifest]\n    write(\"new_tests\", tests, [\"experiments/new_tests/manifest.json\", \"experiments/out/ca3/summary.json\"])\n\n    groups = collections.OrderedDict()\n    for u in m[\"default_unreached\"]:\n        need = u[\"settings_shared_by_configs_reaching_it\"]\n        needs = \", \".join(f\"{k}={v}\" for k, v in need.items()) if need else \"special input only\"\n        key = (u[\"function\"], u[\"in_default_build\"], needs, u[\"reached_by\"][\"default_EN\"],\n               u[\"reached_by\"][\"ca3_E\"], u[\"reached_by\"][\"ca3_EN\"])\n        groups.setdefault(key, []).append(u[\"line\"])\n    yn = lambda b: \"yes\" if b else \"no\"  # noqa: E731\n    unreached = [{\"lines\": \", \".join(str(n) for n in v), \"function\": k[0],\n                  \"in_default_build\": yn(k[1]), \"needs\": k[2], \"new_tests_default\": yn(k[3]),\n                  \"scenario3\": yn(k[4]), \"scenario4\": yn(k[5])} for k, v in groups.items()]\n    write(\"default_gaps\", unreached, [\"experiments/out/metrics.json\"])\n\n    val = json.loads((OUT / \"model_validation.json\").read_text())\n    tri = json.loads((OUT / \"failure_triage.json\").read_text())\n    tot = m[\"totals\"]\n    facts = [{\"fact\": \"model_comparisons\", \"value\": val[\"comparisons\"]},\n             {\"fact\": \"model_configurations\", \"value\": val[\"configurations\"]},\n             {\"fact\": \"model_mismatches\", \"value\": val[\"mismatches\"]},\n             {\"fact\": \"failing_runs\", \"value\": tri[\"failing_executions\"]},\n             {\"fact\": \"failing_runs_explained\", \"value\": tri[\"explained_by_D1_D2\"]},\n             {\"fact\": \"lines_any_build\", \"value\": tot[\"executable_lines_any_build\"]},\n             {\"fact\": \"lines_default_build\", \"value\": S[\"default\"][\"default_build_lines\"]},\n             {\"fact\": \"branches_any_build\", \"value\": tot[\"branch_outcomes_any_build\"]},\n             {\"fact\": \"required_pairs\", \"value\": tot[\"required_pairs\"]},\n             {\"fact\": \"required_triples\", \"value\": tot[\"required_triples\"]},\n             {\"fact\": \"new_tests\", \"value\": len({t[\"id\"] for t in manifest})},\n             {\"fact\": \"new_test_inputs\", \"value\": len(manifest)},\n             {\"fact\": \"existing_test_cases\", \"value\": S[\"default\"][\"E\"][\"test_executions\"]}]\n    write(\"facts\", facts, [\"experiments/out/model_validation.json\", \"experiments/out/failure_triage.json\",\n                           \"experiments/out/metrics.json\"])\n    print(\"wrote\", sorted(p.name for p in DST.iterdir()))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "experiments/out/metrics.json"
+  },
+  {
+   "label": "Generated",
+   "value": "2026-12-15T17:39:59+00:00"
+  }
+ ]
+}

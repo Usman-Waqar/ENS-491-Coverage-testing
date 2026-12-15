@@ -32,3 +32,5 @@ experiments/out/*.configs.json
 experiments/out/*.log
 experiments/out/csm_experiment.json
 experiments/out/ca/*.configs.json
+experiments/out/dashboard/docs/
+experiments/out/dashboard/ops.json
