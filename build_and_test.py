@@ -532,7 +532,7 @@ def run_tests(ctx: Ctx, cfg: dict, eff: dict, verdict_build: dict, cov_build: di
     expectations = meta.get("expectations", {})
     test_env = {k: str(v) for k, v in (meta.get("env") or {}).items()}
     gen_inputs = [ctx.path(a) for d in suite.get("drivers", []) for a in d.get("args", [])
-                  if a.startswith("{workspace}") or a.startswith("{subject}")]
+                  if a.startswith("{workspace}") or a.startswith("{subject}") or os.path.isabs(a)]
     prepare_sandbox(ctx, sandbox, gen_inputs + [Path(x) for x in extra_inputs])
     same = verdict_build is cov_build
 
@@ -542,6 +542,7 @@ def run_tests(ctx: Ctx, cfg: dict, eff: dict, verdict_build: dict, cov_build: di
         exe = build["drivers"][drv["id"]]["executable"]
         env = dict(ENV_SAN) if build["sanitizers"] else {}
         env.update(test_env)
+        env.update({k: str(v) for k, v in (drv.get("env") or {}).items()})
         r = run([exe] + argv, sandbox, timeout, env or None)
         (cfg_dir / f"{drv['id']}{tag}.stdout.txt").write_text(r["stdout"])
         (cfg_dir / f"{drv['id']}{tag}.stderr.txt").write_text(r["stderr"])
@@ -607,12 +608,25 @@ def run_tests(ctx: Ctx, cfg: dict, eff: dict, verdict_build: dict, cov_build: di
                 exp = expectations.get(c["case"])
                 if exp is None or c["case"] not in act or exp.get("driver", drv["id"]) != drv["id"]:
                     continue
+                if exp.get("skip_differential"):
+                    c["oracles"].pop("differential", None)
                 if isinstance(exp, dict) and "contains" in exp:
                     got = "\n".join(act[c["case"]])
                     missing = [x for x in exp["contains"] if x not in got]
                     c["oracles"]["expected"] = "fail" if missing else "pass"
                     if missing:
                         c["expected_missing"] = missing
+                elif isinstance(exp, dict) and "trace" in exp:
+                    # model-predicted oracle: exact callback trace + return value of ini_parse
+                    block = act[c["case"]]
+                    me = re.search(r": e=(-?\d+)", block[-1]) if block else None
+                    got_e = int(me.group(1)) if me else None
+                    ok = block[:-1] == list(exp["trace"]) and got_e == exp["e"]
+                    c["oracles"]["expected"] = "pass" if ok else "fail"
+                    if not ok:
+                        c["expected_e"], c["actual_e"] = exp["e"], got_e
+                        c["diff"] = list(difflib.unified_diff(list(exp["trace"]), block[:-1], "expected", "actual",
+                                                              lineterm="", n=1))[:40]
                 elif isinstance(exp, dict) and "lines" in exp:
                     want = list(exp["lines"])
                     c["oracles"]["expected"] = "pass" if act[c["case"]] == want else "fail"

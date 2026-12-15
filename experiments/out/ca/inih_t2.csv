@@ -1,0 +1,34 @@
+# Degree of interaction coverage: 2
+# Number of parameters: 18
+# Maximum number of values per parameter: 5
+# Number of configurations: 28
+# Generator: acts_bridge builtin greedy, one-level (rng_seed=0, candidates=25); mode=scratch; seeds=0
+INI_HANDLER_LINENO,INI_ALLOW_MULTILINE,INI_ALLOW_BOM,INI_START_COMMENT_PREFIXES,INI_ALLOW_INLINE_COMMENTS,INI_INLINE_COMMENT_PREFIXES,INI_USE_STACK,INI_MAX_LINE,INI_MAX_SECTION,INI_MAX_NAME,INI_ALLOW_REALLOC,INI_INITIAL_ALLOC,INI_STOP_ON_FIRST_ERROR,INI_CALL_HANDLER_ON_NEW_SECTION,INI_ALLOW_NO_VALUE,INI_CUSTOM_ALLOCATOR,api_entry_point,handler_return_policy
+false,true,true,SEMI_HASH,true,SEMI,true,200,256,50,false,200,false,false,false,false,ini_parse,reject_flagged
+true,true,false,HASH,false,SEMI,false,2,50,256,true,2,true,true,true,true,ini_parse_string,reject_all
+false,false,false,NONE,true,SEMI_HASH,false,20,1,50,true,20,false,false,true,true,ini_parse_file,accept_all
+false,true,true,SEMI,true,HASH,false,4096,8,256,true,5,true,true,false,false,ini_parse_stream,accept_all
+true,true,true,NONE,false,SEMI,true,20,1,1,false,200,true,true,false,false,ini_parse_string_length,reject_all
+true,true,false,SEMI,true,HASH,true,2,8,8,false,200,false,false,true,false,ini_parse_string,reject_flagged
+false,true,true,HASH,true,SEMI_HASH,false,4096,50,1,true,2,false,false,false,true,ini_parse_string_length,reject_flagged
+true,false,false,SEMI_HASH,false,SEMI,false,4096,256,50,true,5,true,true,true,true,ini_parse,reject_all
+true,true,true,HASH,false,SEMI,false,200,8,8,false,20,true,true,false,true,ini_parse_file,reject_all
+true,false,false,HASH,false,SEMI,true,200,50,50,false,200,false,false,false,false,ini_parse_stream,accept_all
+false,true,true,SEMI_HASH,true,SEMI_HASH,false,2,256,8,true,20,false,true,false,false,ini_parse_stream,reject_all
+false,true,true,NONE,true,SEMI_HASH,false,200,1,256,false,5,true,false,true,false,ini_parse_string,reject_flagged
+false,false,true,SEMI,true,HASH,false,200,8,50,false,2,false,false,false,true,ini_parse_string_length,reject_all
+true,true,true,SEMI_HASH,true,SEMI_HASH,true,20,50,256,false,200,false,false,false,false,ini_parse_file,reject_flagged
+false,true,true,SEMI_HASH,true,HASH,false,20,1,8,true,2,false,false,false,false,ini_parse,accept_all
+false,true,false,SEMI,false,SEMI,false,200,50,1,true,20,false,true,true,false,ini_parse,reject_flagged
+false,true,true,HASH,true,HASH,false,2,256,1,true,5,false,false,false,false,ini_parse_file,accept_all
+false,true,true,NONE,true,HASH,false,4096,50,8,true,200,false,false,true,true,ini_parse_stream,reject_flagged
+false,true,false,SEMI_HASH,true,HASH,false,4096,256,256,true,20,false,false,true,false,ini_parse_string_length,accept_all
+false,true,true,SEMI_HASH,true,SEMI_HASH,true,4096,8,1,false,200,false,false,false,false,ini_parse_string,accept_all
+false,false,true,NONE,true,SEMI_HASH,false,2,8,50,true,2,false,false,false,false,ini_parse,reject_flagged
+false,false,true,SEMI,true,SEMI_HASH,false,20,256,50,true,20,false,false,false,false,ini_parse_string,reject_flagged
+false,true,true,HASH,true,SEMI,false,20,1,1,true,2,false,false,false,false,ini_parse_stream,reject_flagged
+false,true,true,SEMI_HASH,true,SEMI,false,2,50,8,true,5,false,false,false,false,ini_parse_string_length,reject_flagged
+false,true,true,SEMI,true,SEMI,false,4096,1,50,true,2,false,false,false,false,ini_parse_file,reject_flagged
+false,true,true,HASH,true,SEMI,false,20,8,256,true,5,false,false,false,false,ini_parse,reject_flagged
+false,true,true,NONE,true,SEMI,false,200,256,50,false,2,false,false,false,false,ini_parse,reject_flagged
+false,true,true,SEMI_HASH,true,SEMI,true,2,1,50,false,200,false,false,false,false,ini_parse,reject_flagged

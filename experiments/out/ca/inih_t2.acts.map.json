@@ -1,0 +1,444 @@
+{
+  "csm": "csm.json",
+  "system": "inih",
+  "commit": "611ab51f8dd7ec583543815b0de693495045fbf8",
+  "policies": {
+    "t": 2,
+    "soft": "omit",
+    "inert": "collapse",
+    "relations": "none",
+    "seed": "none"
+  },
+  "acts_flags": {
+    "doi": 2,
+    "mode": "scratch"
+  },
+  "params": [
+    {
+      "param": "INI_HANDLER_LINENO",
+      "option": "INI_HANDLER_LINENO",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "INI_ALLOW_MULTILINE",
+      "option": "INI_ALLOW_MULTILINE",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "true",
+          "value": 1
+        },
+        {
+          "token": "false",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "param": "INI_ALLOW_BOM",
+      "option": "INI_ALLOW_BOM",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "true",
+          "value": 1
+        },
+        {
+          "token": "false",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "param": "INI_START_COMMENT_PREFIXES",
+      "option": "INI_START_COMMENT_PREFIXES",
+      "type": "enum",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "SEMI_HASH",
+          "value": ";#"
+        },
+        {
+          "token": "SEMI",
+          "value": ";"
+        },
+        {
+          "token": "HASH",
+          "value": "#"
+        },
+        {
+          "token": "NONE",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "param": "INI_ALLOW_INLINE_COMMENTS",
+      "option": "INI_ALLOW_INLINE_COMMENTS",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "true",
+          "value": 1
+        },
+        {
+          "token": "false",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "param": "INI_INLINE_COMMENT_PREFIXES",
+      "option": "INI_INLINE_COMMENT_PREFIXES",
+      "type": "enum",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "SEMI",
+          "value": ";"
+        },
+        {
+          "token": "HASH",
+          "value": "#"
+        },
+        {
+          "token": "SEMI_HASH",
+          "value": ";#"
+        }
+      ]
+    },
+    {
+      "param": "INI_USE_STACK",
+      "option": "INI_USE_STACK",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "true",
+          "value": 1
+        },
+        {
+          "token": "false",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "param": "INI_MAX_LINE",
+      "option": "INI_MAX_LINE",
+      "type": "int",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "2",
+          "value": 2
+        },
+        {
+          "token": "20",
+          "value": 20
+        },
+        {
+          "token": "200",
+          "value": 200
+        },
+        {
+          "token": "4096",
+          "value": 4096
+        }
+      ]
+    },
+    {
+      "param": "INI_MAX_SECTION",
+      "option": "INI_MAX_SECTION",
+      "type": "int",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "1",
+          "value": 1
+        },
+        {
+          "token": "8",
+          "value": 8
+        },
+        {
+          "token": "50",
+          "value": 50
+        },
+        {
+          "token": "256",
+          "value": 256
+        }
+      ]
+    },
+    {
+      "param": "INI_MAX_NAME",
+      "option": "INI_MAX_NAME",
+      "type": "int",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "1",
+          "value": 1
+        },
+        {
+          "token": "8",
+          "value": 8
+        },
+        {
+          "token": "50",
+          "value": 50
+        },
+        {
+          "token": "256",
+          "value": 256
+        }
+      ]
+    },
+    {
+      "param": "INI_ALLOW_REALLOC",
+      "option": "INI_ALLOW_REALLOC",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "INI_INITIAL_ALLOC",
+      "option": "INI_INITIAL_ALLOC",
+      "type": "int",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "2",
+          "value": 2
+        },
+        {
+          "token": "5",
+          "value": 5
+        },
+        {
+          "token": "20",
+          "value": 20
+        },
+        {
+          "token": "200",
+          "value": 200
+        }
+      ]
+    },
+    {
+      "param": "INI_STOP_ON_FIRST_ERROR",
+      "option": "INI_STOP_ON_FIRST_ERROR",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "INI_CALL_HANDLER_ON_NEW_SECTION",
+      "option": "INI_CALL_HANDLER_ON_NEW_SECTION",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "INI_ALLOW_NO_VALUE",
+      "option": "INI_ALLOW_NO_VALUE",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "INI_CUSTOM_ALLOCATOR",
+      "option": "INI_CUSTOM_ALLOCATOR",
+      "type": "boolean",
+      "binding": "compile_time",
+      "values": [
+        {
+          "token": "false",
+          "value": 0
+        },
+        {
+          "token": "true",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "param": "api_entry_point",
+      "option": "api_entry_point",
+      "type": "enum",
+      "binding": "runtime",
+      "values": [
+        {
+          "token": "ini_parse",
+          "value": "ini_parse"
+        },
+        {
+          "token": "ini_parse_file",
+          "value": "ini_parse_file"
+        },
+        {
+          "token": "ini_parse_stream",
+          "value": "ini_parse_stream"
+        },
+        {
+          "token": "ini_parse_string",
+          "value": "ini_parse_string"
+        },
+        {
+          "token": "ini_parse_string_length",
+          "value": "ini_parse_string_length"
+        }
+      ]
+    },
+    {
+      "param": "handler_return_policy",
+      "option": "handler_return_policy",
+      "type": "enum",
+      "binding": "runtime",
+      "values": [
+        {
+          "token": "reject_flagged",
+          "value": "reject_flagged"
+        },
+        {
+          "token": "accept_all",
+          "value": "accept_all"
+        },
+        {
+          "token": "reject_all",
+          "value": "reject_all"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "options": [
+        "INI_HANDLER_LINENO",
+        "INI_ALLOW_MULTILINE",
+        "INI_ALLOW_BOM",
+        "INI_START_COMMENT_PREFIXES",
+        "INI_ALLOW_INLINE_COMMENTS",
+        "INI_INLINE_COMMENT_PREFIXES",
+        "INI_USE_STACK",
+        "INI_MAX_LINE",
+        "INI_MAX_SECTION",
+        "INI_MAX_NAME",
+        "INI_ALLOW_REALLOC",
+        "INI_INITIAL_ALLOC",
+        "INI_STOP_ON_FIRST_ERROR",
+        "INI_CALL_HANDLER_ON_NEW_SECTION",
+        "INI_ALLOW_NO_VALUE",
+        "INI_CUSTOM_ALLOCATOR",
+        "api_entry_point",
+        "handler_return_policy"
+      ],
+      "strength": 2,
+      "source": "base"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "origin": "csm",
+      "csm": "if INI_CUSTOM_ALLOCATOR == 1 then INI_USE_STACK == 0",
+      "acts": "(INI_CUSTOM_ALLOCATOR = true) => (INI_USE_STACK = false)",
+      "subsumes": [
+        "collapse:INI_CUSTOM_ALLOCATOR"
+      ]
+    },
+    {
+      "id": "collapse:INI_INLINE_COMMENT_PREFIXES",
+      "origin": "inert_collapse",
+      "csm": "if not (INI_ALLOW_INLINE_COMMENTS == 1) then INI_INLINE_COMMENT_PREFIXES == \";\"",
+      "acts": "(INI_ALLOW_INLINE_COMMENTS = false) => (INI_INLINE_COMMENT_PREFIXES = \"SEMI\")",
+      "subsumes": []
+    },
+    {
+      "id": "collapse:INI_MAX_LINE",
+      "origin": "inert_collapse",
+      "csm": "if not ((INI_USE_STACK == 1 or INI_ALLOW_REALLOC == 1)) then INI_MAX_LINE == 200",
+      "acts": "(((INI_USE_STACK = false) && (INI_ALLOW_REALLOC = false))) => (INI_MAX_LINE = 200)",
+      "subsumes": []
+    },
+    {
+      "id": "collapse:INI_MAX_NAME",
+      "origin": "inert_collapse",
+      "csm": "if not (INI_ALLOW_MULTILINE == 1) then INI_MAX_NAME == 50",
+      "acts": "(INI_ALLOW_MULTILINE = false) => (INI_MAX_NAME = 50)",
+      "subsumes": []
+    },
+    {
+      "id": "collapse:INI_ALLOW_REALLOC",
+      "origin": "inert_collapse",
+      "csm": "if not (INI_USE_STACK == 0) then INI_ALLOW_REALLOC == 0",
+      "acts": "(INI_USE_STACK = true) => (INI_ALLOW_REALLOC = false)",
+      "subsumes": []
+    },
+    {
+      "id": "collapse:INI_INITIAL_ALLOC",
+      "origin": "inert_collapse",
+      "csm": "if not (INI_USE_STACK == 0) then INI_INITIAL_ALLOC == 200",
+      "acts": "(INI_USE_STACK = true) => (INI_INITIAL_ALLOC = 200)",
+      "subsumes": []
+    }
+  ],
+  "seeds": [],
+  "files": {
+    "input": "experiments/out/ca/inih_t2.acts.txt",
+    "map": "experiments/out/ca/inih_t2.acts.map.json"
+  }
+}
